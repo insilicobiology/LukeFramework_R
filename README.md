@@ -1,11 +1,26 @@
-# LukeFrameworkR (`Luke`)
+# LukeFrameworkR (`LUKE`)
 
 ### Trustworthy AI explanations for biologists
 
-**Luke** (*Leverage UBiQTree, Keep Explanations*) is an R package that adds **error bars and reliability checks** to the explanations of tree-based machine learning models. It implements the **UBiQTree** framework ([Dubey et al., *Patterns*, 2026](https://www.cell.com/patterns/fulltext/S2666-3899(25)00302-2); original Python code: [dubeyakshat07/UBiQTree](https://github.com/dubeyakshat07/UBiQTree)).
+**LUKE** (*Leverage UBiQTree, Keep Explanations*) is an R package that helps researchers understand how much they can trust feature importance explanations from tree-based machine learning models.
 
-It works with models from `ranger`, `randomForest`, and `xgboost`, and is designed to help life-science and clinical researchers separate **true biological drivers** from **random noise**.
+Most explainability methods, such as SHAP, provide a single importance score for each feature (gene, biomarker, clinical variable, etc.) but do not indicate how reliable that score is. **Luke** adds **error bars and reliability checks** around SHAP values, allowing users to distinguish robust biological signals from potential noise.
 
+The package implements the **UBiQTree** framework ([Dubey et al., *Patterns*, 2026](https://www.cell.com/patterns/fulltext/S2666-3899(25)00302-2); original Python code: [dubeyakshat07/UBiQTree](https://github.com/dubeyakshat07/UBiQTree)) while providing a simpler, R-native workflow designed for biologists, bioinformaticians, clinical researchers, and data scientists.
+
+## Supported Models
+
+* `ranger`
+* `randomForest`
+* `xgboost`
+
+## Why Luke?
+
+**Luke** helps answer a simple but important question:
+
+> *"Is this feature truly important, or is the explanation unstable?"*
+
+By quantifying uncertainty in model explanations, **Luke** enables life-science and clinical researchers to separate **true biological drivers** from **random noise**.
 ---
 
 ## Contents
@@ -23,17 +38,32 @@ It works with models from `ranger`, `randomForest`, and `xgboost`, and is design
 
 ## Why use LukeFrameworkR?
 
-Standard SHAP values give you **one number** per gene, biomarker, or clinical measurement, with no indication of how confident that number is. In small or noisy cohorts, a measurement that is pure noise can look just as important as a real driver.
+Traditional SHAP analysis identifies features that appear important to a machine learning model but provides little information about how certain the model is about those explanations.
 
-> **The lab analogy.** Think of a Random Forest as a panel of 100 reviewers, each of whom saw a slightly different subset of your patients. Standard SHAP simply averages their votes. LukeFrameworkR repeatedly re-weights the reviewers according to how well they perform, then checks whether they still agree.
+This can be problematic in biological and clinical studies, where datasets are often noisy, heterogeneous, and relatively small. A feature that appears highly important may simply reflect sampling variation rather than a true biological signal.
 
-**What you get**, alongside the usual average SHAP value:
+**Luke** evaluates the consistency of explanations across many alternative versions of the model and reports not only the average SHAP value, but also how stable that value remains.
 
-- a **95% credible interval** (error bar)
-- the **spread (SD)** across model versions
-- the **entropy** of the SHAP distribution
-- **sign stability**: how often model versions agree on the direction of effect (up- vs. down-regulation)
-- an automatic **reliability status**: `Reliable`, `Review Recommended`, or `Unstable Direction`
+For each feature, **Luke** provides:
+
+* **Mean SHAP value:** Average contribution
+* **95% credible interval:** Uncertainty around the contribution
+* **Standard deviation:** Variation across alternative model weightings
+* **Entropy:** Spread of the explanation distribution
+* **Sign stability:** Agreement on the direction of effect
+* **Reliability status:** *Reliable*, *Review Recommended*, or *Unstable Direction*
+
+### An intuitive analogy
+
+Think of a Random Forest as a panel of experts reviewing the same biological question.
+
+Standard SHAP reports the average opinion of those experts. **Luke** asks an additional question:
+
+> *"Do the experts actually agree?"*
+
+If most experts reach similar conclusions, the explanation is more trustworthy. If they disagree substantially, **Luke** highlights this uncertainty so researchers can interpret results more cautiously.
+
+This helps separate potentially meaningful biological drivers from explanations that may be unstable or influenced by noise.
 
 ---
 
@@ -182,6 +212,17 @@ For a complete tutorial, including a simulated clinical length-of-stay (LOS) coh
 vignette("clinical_los_experiment", package = "LukeFrameworkR")
 ```
 
+---
+### Why the name LUKE?
+The LUKE Framework is an R implementation designed to make the UBiQTree uncertainty framework easier to use in everyday biological and biomedical research.
+
+While the original method provides a powerful approach for uncertainty-aware explainable artificial intelligence, this package aims to lower the barrier to adoption through a simple and researcher-friendly interface for R users.
+
+The name LUKE also carries a personal meaning.
+
+It is dedicated to my little cousin, Luke, who passed away from cancer at the age of 12. His curiosity, courage, and kindness continue to inspire me. Naming this project after him is a small tribute to his memory and a reminder of why many of us work in science: to better understand disease and ultimately improve people's lives.
+
+If this framework helps researchers generate more reliable insights and contributes, even in a small way, to advances in human health, then it carries forward a piece of that spirit.
 ---
 
 ## Citation and license
