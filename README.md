@@ -14,18 +14,18 @@ The package implements the **UBiQTree** framework ([Dubey et al., *Patterns*, 20
 * `randomForest`
 * `xgboost`
 
-## Why Luke?
+## Why LUKE?
 
-**Luke** helps answer a simple but important question:
+**LUKE** helps answer a simple but important question:
 
 > *"Is this feature truly important, or is the explanation unstable?"*
 
-By quantifying uncertainty in model explanations, **Luke** enables life-science and clinical researchers to separate **true biological drivers** from **random noise**.
+By quantifying uncertainty in model explanations, **LUKE** enables life-science and clinical researchers to separate **true biological drivers** from **random noise**.
 ---
 
 ## Contents
 
-- [Why use LukeFrameworkR?](#why-use-lukeframeworkr)
+- [Why use LUKEFrameworkR?](#why-use-LUKEframeworkr)
 - [Installation](#installation)
 - [5-minute quick start](#5-minute-quick-start)
 - [How to interpret the output](#how-to-interpret-the-output)
@@ -36,15 +36,15 @@ By quantifying uncertainty in model explanations, **Luke** enables life-science 
 
 ---
 
-## Why use LukeFrameworkR?
+## Why use LUKEFrameworkR?
 
 Traditional SHAP analysis identifies features that appear important to a machine learning model but provides little information about how certain the model is about those explanations.
 
 This can be problematic in biological and clinical studies, where datasets are often noisy, heterogeneous, and relatively small. A feature that appears highly important may simply reflect sampling variation rather than a true biological signal.
 
-**Luke** evaluates the consistency of explanations across many alternative versions of the model and reports not only the average SHAP value, but also how stable that value remains.
+**LUKE** evaluates the consistency of explanations across many alternative versions of the model and reports not only the average SHAP value, but also how stable that value remains.
 
-For each feature, **Luke** provides:
+For each feature, **LUKE** provides:
 
 * **Mean SHAP value:** Average contribution
 * **95% credible interval:** Uncertainty around the contribution
@@ -57,11 +57,11 @@ For each feature, **Luke** provides:
 
 Think of a Random Forest as a panel of experts reviewing the same biological question.
 
-Standard SHAP reports the average opinion of those experts. **Luke** asks an additional question:
+Standard SHAP reports the average opinion of those experts. **LUKE** asks an additional question:
 
 > *"Do the experts actually agree?"*
 
-If most experts reach similar conclusions, the explanation is more trustworthy. If they disagree substantially, **Luke** highlights this uncertainty so researchers can interpret results more cautiously.
+If most experts reach similar conclusions, the explanation is more trustworthy. If they disagree substantially, **LUKE** highlights this uncertainty so researchers can interpret results more cautiously.
 
 This helps separate potentially meaningful biological drivers from explanations that may be unstable or influenced by noise.
 
@@ -73,7 +73,7 @@ Install the development version from GitHub using `remotes` (or `devtools`):
 
 ```r
 # install.packages("remotes")
-remotes::install_github("insilicobiology/LukeFramework_R")
+remotes::install_github("insilicobiology/LUKEFramework_R")
 ```
 
 **Dependencies.** `LukeFrameworkR` automatically installs `dplyr`, `ggplot2`, `patchwork`, `ranger`, `rlang`, `tidyr`, and `treeshap`. To explain `randomForest` or `xgboost` models, make sure those packages are installed too.
